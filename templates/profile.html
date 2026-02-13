@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="{{ session.get('theme', 'light') }}">
+
+    <h2>Profile</h2>
+
+    <p><strong>Username:</strong> {{ username }}</p>
+    <p><strong>Your User ID:</strong> {{ user_id }}</p>
+
+    <hr>
+
+    <h3>Add Friend</h3>
+
+    <form method="POST" action="/add_friend">
+        <input type="number" name="friend_id" placeholder="Enter Friend ID" required>
+        <button type="submit">Add Friend</button>
+    </form>
+
+    <br>
+
+<h3>Your Friends</h3>
+
+{% for friend in friends %}
+    <p>
+        Friend ID: {{ friend[0] }}
+        <a href="/chat/{{ friend[0] }}">Chat</a>
+    </p>
+{% else %}
+    <p>No friends added yet.</p>
+{% endfor %}
+
+    <a href="/">Back to Chat</a> |
+    <a href="/logout">Logout</a>
+
+</body>
+</html>
+

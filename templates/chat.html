@@ -1,0 +1,16 @@
+<h2>Chat</h2>
+
+{% for sender, msg in messages %}
+    {% if sender == session["user_id"] %}
+        <p><b>You:</b> {{ msg }}</p>
+    {% else %}
+        <p><b>Friend:</b> {{ msg }}</p>
+    {% endif %}
+{% endfor %}
+
+<form method="POST">
+    <input type="text" name="message" placeholder="Type message..." required>
+    <button type="submit">Send</button>
+</form>
+
+<a href="/profile">Back to Profile</a>
